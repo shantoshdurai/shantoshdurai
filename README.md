@@ -11,7 +11,7 @@
 
   <a href="https://shantoshdurai.github.io/portfolio/"><img src="https://img.shields.io/badge/Portfolio-ffb3ba?style=for-the-badge&logo=safari&logoColor=white" /></a>
   <a href="https://shantoshdurai.github.io/"><img src="https://img.shields.io/badge/Projects-ffdfba?style=for-the-badge&logo=codeigniter&logoColor=white" /></a>
-  <a href="https://www.youtube.com/@santastuffs"><img src="https://img.shields.io/badge/YouTube-ffffba?style=for-the-badge&logo=youtube&logoColor=black" /></a>
+  <a href="https://www.youtube.com/@santoshduraiyt"><img src="https://img.shields.io/badge/YouTube-ffffba?style=for-the-badge&logo=youtube&logoColor=black" /></a>
   <a href="https://www.linkedin.com/in/santoshp123/"><img src="https://img.shields.io/badge/LinkedIn-baffc9?style=for-the-badge&logo=linkedin&logoColor=black" /></a>
 
 </div>

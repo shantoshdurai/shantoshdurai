@@ -7,7 +7,7 @@ import sys
 
 GH_USER = "shantoshdurai"
 YT_CHANNEL_ID = "UCokhrwUBEeCxIgQJTmUv-JA"
-YT_API_KEY = os.environ.get("YOUTUBE_API_KEY", "AIzaSyDViYz1jaDASHXT0vLf-GgAjAYXekCoU-s")
+YT_API_KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
 GH_TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 
 headers = {
@@ -65,7 +65,7 @@ if GH_TOKEN:
         print(f"Notice (GraphQL): {e}")
 
 # 4. Fetch live YouTube subscribers
-yt_subscribers = 161
+yt_subscribers = 177
 try:
     yt_url = f"https://www.googleapis.com/youtube/v3/channels?part=statistics&id={YT_CHANNEL_ID}&key={YT_API_KEY}"
     req = urllib.request.Request(yt_url, headers={"User-Agent": "Profile-Stats"})
@@ -73,7 +73,7 @@ try:
         yt_data = json.loads(resp.read().decode('utf-8'))
         items = yt_data.get("items", [])
         if items:
-            yt_subscribers = int(items[0]["statistics"].get("subscriberCount", 161))
+            yt_subscribers = int(items[0]["statistics"].get("subscriberCount", 177))
 except Exception as e:
     print(f"Notice (YouTube): {e}")
 
@@ -97,9 +97,9 @@ info_x = 485
 rows = [
     (30, f'<tspan x="{info_x}" y="30">shantosh@durai</tspan> -{header_dash}'),
     (50, f'<tspan x="{info_x}" y="50" class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> ........................ </tspan><tspan class="value">Windows 11, Android, Linux</tspan>'),
-    (70, f'<tspan x="{info_x}" y="70" class="cc">. </tspan><tspan class="key">Role</tspan>:<tspan class="cc"> ...................... </tspan><tspan class="value">Full-Stack &amp; AI Developer</tspan>'),
+    (70, f'<tspan x="{info_x}" y="70" class="cc">. </tspan><tspan class="key">Role</tspan>:<tspan class="cc"> ...................... </tspan><tspan class="value">Applied AI/ML Developer</tspan>'),
     (90, f'<tspan x="{info_x}" y="90" class="cc">. </tspan><tspan class="key">Host</tspan>:<tspan class="cc"> ............................. </tspan><tspan class="value">DSU (B.Tech AI &amp; DS)</tspan>'),
-    (110, f'<tspan x="{info_x}" y="110" class="cc">. </tspan><tspan class="key">Intern</tspan>:<tspan class="cc"> ............................ </tspan><tspan class="value">Maac Technologies</tspan>'),
+    (110, f'<tspan x="{info_x}" y="110" class="cc">. </tspan><tspan class="key">Past Intern</tspan>:<tspan class="cc"> ................... </tspan><tspan class="value">Maac Technologies (2026)</tspan>'),
     (130, f'<tspan x="{info_x}" y="130" class="cc">. </tspan><tspan class="key">IDE</tspan>:<tspan class="cc"> ........................ </tspan><tspan class="value">VS Code, Android Studio</tspan>'),
     (150, f'<tspan x="{info_x}" y="150" class="cc">. </tspan>'),
     (170, f'<tspan x="{info_x}" y="170" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Programming</tspan>:<tspan class="cc"> ..... </tspan><tspan class="value">Python, JavaScript, Dart</tspan>'),
@@ -112,12 +112,12 @@ rows = [
     (330, f'<tspan x="{info_x}" y="330" class="cc">. </tspan><tspan class="key">Email</tspan>:<tspan class="cc"> ..................... </tspan><tspan class="value">shantoshdurai06@gmail.com</tspan>'),
     (350, f'<tspan x="{info_x}" y="350" class="cc">. </tspan><tspan class="key">Portfolio</tspan>:<tspan class="cc"> ............ </tspan><tspan class="value">shantoshdurai.github.io/portfolio</tspan>'),
     (370, f'<tspan x="{info_x}" y="370" class="cc">. </tspan><tspan class="key">LinkedIn</tspan>:<tspan class="cc"> ................................... </tspan><tspan class="value">santoshp123</tspan>'),
-    (390, f'<tspan x="{info_x}" y="390" class="cc">. </tspan><tspan class="key">YouTube</tspan>:<tspan class="cc"> .................... </tspan><tspan class="value">@santastuffs ({yt_subscribers} subs)</tspan>'),
+    (390, f'<tspan x="{info_x}" y="390" class="cc">. </tspan><tspan class="key">YouTube</tspan>:<tspan class="cc"> .................... </tspan><tspan class="value">@santoshduraiyt ({yt_subscribers} subs)</tspan>'),
     (410, f'<tspan x="{info_x}" y="410" class="cc">. </tspan><tspan class="key">Location</tspan>:<tspan class="cc"> ................................ </tspan><tspan class="value">Trichy, India</tspan>'),
     (450, f'<tspan x="{info_x}" y="450">- GitHub Stats</tspan> -{"—" * 40}-—-'),
     (470, f'<tspan x="{info_x}" y="470" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc"> .... </tspan><tspan class="value">{public_repos}</tspan> {{<tspan class="key">Public</tspan>: <tspan class="value">{public_repos}</tspan>}} | <tspan class="key">Stars</tspan>:<tspan class="cc"> ............ </tspan><tspan class="value">{total_stars}</tspan>'),
     (490, f'<tspan x="{info_x}" y="490" class="cc">. </tspan><tspan class="key">Commits</tspan>:<tspan class="cc"> ................... </tspan><tspan class="value">{total_commits:,}</tspan> | <tspan class="key">Subscribers</tspan>:<tspan class="cc"> ... </tspan><tspan class="value">{yt_subscribers}</tspan>'),
-    (510, f'<tspan x="{info_x}" y="510" class="cc">. </tspan><tspan class="key">Top Projects</tspan>:<tspan class="cc">. </tspan><tspan class="value">TouchPlay, Letterbook, Phone-Local-Agent</tspan>')
+    (510, f'<tspan x="{info_x}" y="510" class="cc">. </tspan><tspan class="key">Top Projects</tspan>:<tspan class="cc">. </tspan><tspan class="value">TouchPlay, SyncRGB, Letterbook</tspan>')
 ]
 
 info_lines_xml = "\n".join(row[1] for row in rows)
